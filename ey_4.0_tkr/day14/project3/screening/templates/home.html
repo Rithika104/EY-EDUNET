@@ -1,0 +1,329 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="dashboard-grid">
+    <div class="upload-section">
+        <h2>Evaluate Resume</h2>
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            <div class="form-group">
+                <label>Upload PDF or Text Resume</label>
+                <input type="file" name="file" accept=".pdf,.txt" required>
+            </div>
+            <button type="submit" class="btn-primary">Analyze Now</button>
+        </form>
+    </div>
+
+
+
+    <div class="result-section">
+        {% if resume %}
+        <h2>Screening Results</h2>
+        <div class="score-card">
+            <p>Overall Score</p>
+            <div class="score-badge">{{ resume.score }}%</div>
+        </div>
+
+        <div class="feedback-card" style="margin-top: 2rem;">
+            <h3 style="color: var(--primary);">Analysis Feedback</h3>
+            <p style="margin-top: 1rem; line-height: 1.6;">{{ resume.feedback }}</p>
+        </div>
+
+        {% if missing_skills %}
+        <div class="skills-card" style="margin-top: 2rem;">
+            <h3 style="color: var(--secondary); margin-bottom: 1rem;">Internal Learning Hub</h3>
+            <p style="color: #94a3b8; font-size: 0.9rem; margin-bottom: 1.5rem;">Master these skills through our in-app
+                courses and verify your knowledge with assignment tests:</p>
+
+            <div class="skills-grid"
+                style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem;">
+                {% for skill in missing_skills %}
+                <div class="skill-card-v2" onclick="openCourse('{{ skill.name|addslashes }}')"
+                    style="background: rgba(255,255,255,0.03); border: 1px solid var(--glass-border); border-radius: 12px; padding: 1.5rem; transition: 0.3s; cursor: pointer; text-align: center; border-bottom: 3px solid var(--secondary);">
+                    <div
+                        style="font-weight: 700; color: var(--text-white); text-transform: uppercase; font-size: 1rem; letter-spacing: 1px;">
+                        {{ skill.name }}
+                    </div>
+                    <div style="font-size: 0.75rem; color: var(--secondary); margin-top: 0.5rem; font-weight: 600;">
+                        CLICK TO LEARN</div>
+                </div>
+                {% endfor %}
+            </div>
+
+            <!-- Course Player Overlay -->
+            <div id="course-player"
+                style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.98); z-index: 1000; overflow-y: auto; padding: 2rem;">
+                <div class="glass-card"
+                    style="max-width: 900px; margin: 2rem auto; padding: 2.5rem; border: 1px solid var(--primary); background: rgba(30, 41, 59, 0.8);">
+                    <div
+                        style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 1rem;">
+                        <div>
+                            <h2 id="player-skill-name" style="color: var(--primary); margin: 0;">Skill Name</h2>
+                            <p id="player-level-badge"
+                                style="display: inline-block; padding: 0.2rem 0.6rem; background: var(--secondary); border-radius: 4px; font-size: 0.7rem; color: white; margin-top: 0.5rem; text-transform: uppercase; font-weight: 700;">
+                                Level</p>
+                        </div>
+                        <button onclick="closePlayer()"
+                            style="background: rgba(255,255,255,0.1); border: none; color: white; width: 40px; height: 40px; border-radius: 50%; cursor: pointer; font-size: 1.5rem;">&times;</button>
+                    </div>
+
+                    <!-- Step 1: Level Selection -->
+                    <div id="player-step-selection">
+                        <h4 style="color: var(--text-white); margin-bottom: 1.5rem;">Choose your proficiency level:</h4>
+                        <div style="display: grid; gap: 1rem; grid-template-columns: repeat(3, 1fr);">
+                            <button onclick="startLesson('beginner')" class="level-big-btn">🌱 Beginner</button>
+                            <button onclick="startLesson('intermediate')" class="level-big-btn">🚀 Intermediate</button>
+                            <button onclick="startLesson('advanced')" class="level-big-btn">🔥 Advanced</button>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Study Content -->
+                    <div id="player-step-study" style="display: none;">
+                        <div id="lesson-viewer" style="color: #cbd5e1; line-height: 1.8;">
+                            <!-- Lessons injected here -->
+                        </div>
+                        <div
+                            style="margin-top: 3rem; text-align: right; display: flex; justify-content: space-between;">
+                            <button onclick="showStep('selection')" class="btn-primary"
+                                style="background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2);">←
+                                CHANGE LEVEL</button>
+                            <button onclick="startAssessment()" class="btn-secondary"
+                                style="padding: 0.8rem 2rem;">START ASSIGNMENT TEST →</button>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Assessment -->
+                    <div id="player-step-assessment" style="display: none;">
+                        <h3 style="color: var(--secondary); margin-bottom: 2rem;">Assignment Test</h3>
+                        <div id="quiz-container" style="display: flex; flex-direction: column; gap: 2rem;">
+                            <!-- Quiz injected here -->
+                        </div>
+                        <div style="margin-top: 3rem; text-align: center;">
+                            <button onclick="submitAssessment()" class="btn-primary" style="padding: 1rem 3rem;">SUBMIT
+                                ASSIGNMENT</button>
+                        </div>
+                    </div>
+
+                    <!-- Step 4: Results -->
+                    <div id="player-step-results" style="display: none; text-align: center; padding: 3rem 0;">
+                        <div id="result-icon" style="font-size: 5rem; margin-bottom: 1rem;">🎉</div>
+                        <h2 id="result-text" style="color: var(--text-white); margin-bottom: 1rem;">Well Done!</h2>
+                        <p id="result-score" style="font-size: 1.5rem; color: var(--primary); font-weight: 700;"></p>
+                        <p style="color: #94a3b8; margin-top: 1rem;">You have successfully completed this course module.
+                        </p>
+                        <button onclick="closePlayer()" class="btn-primary" style="margin-top: 2rem;">BACK TO
+                            DASHBOARD</button>
+                    </div>
+                </div>
+            </div>
+
+            <style>
+                .level-big-btn {
+                    padding: 2rem 1rem;
+                    background: rgba(255, 255, 255, 0.03);
+                    border: 1px solid rgba(255, 255, 255, 0.1);
+                    border-radius: 12px;
+                    color: white;
+                    cursor: pointer;
+                    transition: 0.3s;
+                    font-weight: 700;
+                    font-size: 1rem;
+                    text-align: center;
+                }
+
+                .level-big-btn:hover {
+                    background: rgba(99, 102, 241, 0.1);
+                    border-color: var(--primary);
+                    transform: translateY(-5px);
+                }
+
+                .lesson-section {
+                    margin-bottom: 2rem;
+                    padding: 1.5rem;
+                    background: rgba(255, 255, 255, 0.02);
+                    border-radius: 12px;
+                    border-left: 4px solid var(--primary);
+                }
+
+                .quiz-q {
+                    padding: 1.5rem;
+                    background: rgba(255, 255, 255, 0.03);
+                    border-radius: 12px;
+                }
+
+                .quiz-opt {
+                    display: block;
+                    width: 100%;
+                    text-align: left;
+                    padding: 1rem;
+                    margin-top: 0.8rem;
+                    background: rgba(15, 23, 42, 0.5);
+                    border: 1px solid rgba(255, 255, 255, 0.1);
+                    border-radius: 8px;
+                    color: #94a3b8;
+                    cursor: pointer;
+                    transition: 0.2s;
+                }
+
+                .quiz-opt:hover {
+                    border-color: var(--secondary);
+                    background: rgba(255, 255, 255, 0.05);
+                }
+
+                .quiz-opt.selected {
+                    background: rgba(99, 102, 241, 0.2);
+                    border-color: var(--primary);
+                    color: white;
+                }
+            </style>
+
+            <script>
+                const courseData = {
+                    {% for skill in missing_skills %}
+                "{{ skill.name|addslashes }}": { { skill.levels_json | safe } },
+                {% endfor %}
+                };
+
+                let currentSkill = '';
+                let currentLevel = '';
+                let userAnswers = {};
+
+                function openCourse(skillName) {
+                    currentSkill = skillName;
+                    document.getElementById('player-skill-name').innerText = skillName.toUpperCase();
+                    document.getElementById('course-player').style.display = 'block';
+                    showStep('selection');
+                    document.body.style.overflow = 'hidden';
+                }
+
+                function closePlayer() {
+                    document.getElementById('course-player').style.display = 'none';
+                    document.body.style.overflow = 'auto';
+                }
+
+                function showStep(step) {
+                    const steps = ['selection', 'study', 'assessment', 'results'];
+                    steps.forEach(s => {
+                        document.getElementById(`player-step-${s}`).style.display = (s === step ? 'block' : 'none');
+                    });
+                }
+
+                function startLesson(level) {
+                    currentLevel = level;
+                    const data = courseData[currentSkill][level];
+
+                    if (!data || !data.lessons) {
+                        alert("Study material for this level is still being prepared. Please try another level.");
+                        return;
+                    }
+
+                    document.getElementById('player-level-badge').innerText = level;
+                    const viewer = document.getElementById('lesson-viewer');
+                    viewer.innerHTML = `<h3 style="margin-bottom: 2rem; color: white;">${data.desc}</h3>`;
+
+                    data.lessons.forEach(lesson => {
+                        viewer.innerHTML += `
+                            <div class="lesson-section">
+                                <h4 style="color: var(--primary); margin-bottom: 0.5rem; font-size: 1.1rem;">${lesson.title}</h4>
+                                <p style="font-size: 0.95rem;">${lesson.content}</p>
+                            </div>
+                        `;
+                    });
+
+                    showStep('study');
+                }
+
+                function startAssessment() {
+                    const data = courseData[currentSkill][currentLevel];
+                    if (!data.assessment || data.assessment.length === 0) {
+                        alert("No assignment test for this level yet.");
+                        return;
+                    }
+
+                    const quizContainer = document.getElementById('quiz-container');
+                    quizContainer.innerHTML = '';
+                    userAnswers = {};
+
+                    data.assessment.forEach((q, idx) => {
+                        let optionsHtml = '';
+                        q.o.forEach(opt => {
+                            optionsHtml += `
+                                <button class="quiz-opt" onclick="selectOption(this, ${idx}, '${opt.replace(/'/g, "\\'")}')">
+                                    ${opt}
+                                </button>
+                            `;
+                        });
+
+                        quizContainer.innerHTML += `
+                            <div class="quiz-q" data-qidx="${idx}">
+                                <div style="font-weight: 600; color: white; margin-bottom: 1rem;">Question ${idx + 1}: ${q.q}</div>
+                                ${optionsHtml}
+                            </div>
+                        `;
+                    });
+
+                    showStep('assessment');
+                }
+
+                function selectOption(btn, qIdx, val) {
+                    const parent = btn.parentElement;
+                    parent.querySelectorAll('.quiz-opt').forEach(opt => opt.classList.remove('selected'));
+                    btn.classList.add('selected');
+                    userAnswers[qIdx] = val;
+                }
+
+                function submitAssessment() {
+                    const data = courseData[currentSkill][currentLevel];
+                    const qCount = data.assessment.length;
+                    const answeredCount = Object.keys(userAnswers).length;
+
+                    if (answeredCount < qCount) {
+                        if (!confirm("You haven't answered all questions. Submit anyway?")) return;
+                    }
+
+                    let score = 0;
+                    data.assessment.forEach((q, idx) => {
+                        if (userAnswers[idx] === q.a) score++;
+                    });
+
+                    const percentage = Math.round((score / qCount) * 100);
+                    document.getElementById('result-score').innerText = `Score: ${score} / ${qCount} (${percentage}%)`;
+
+                    if (percentage >= 70) {
+                        document.getElementById('result-icon').innerText = '🎉';
+                        document.getElementById('result-text').innerText = 'Certification Earned!';
+                        document.getElementById('result-icon').style.color = "#4ade80";
+                    } else {
+                        document.getElementById('result-icon').innerText = '📚';
+                        document.getElementById('result-text').innerText = 'Keep Studying!';
+                        document.getElementById('result-icon').style.color = "#f87171";
+                    }
+
+                    showStep('results');
+                }
+            </script>
+        </div>
+        <div class="help-section"
+            style="margin-top: 3rem; padding: 2rem; background: rgba(99, 102, 241, 0.05); border-radius: 20px; border: 1px solid rgba(99, 102, 241, 0.2);">
+            <h3 style="color: var(--primary); margin-bottom: 1rem;">✨ How We Help You Grow</h3>
+            <p style="color: #94a3b8; line-height: 1.6;">
+                Don't let missing skills hold you back! We are committed to helping you succeed. Aside from providing
+                these resources, our platform offers:
+            </p>
+            <ul style="margin-top: 1rem; color: #94a3b8; list-style-position: inside;">
+                <li>Personalized mentorship matching for high-demand skills</li>
+                <li>Interactive coding sandboxes for immediate practice</li>
+                <li>Weekly skill-building webinars with industry experts</li>
+            </ul>
+        </div>
+        {% endif %}
+        {% else %}
+        <div style="text-align: center; padding: 4rem 0;">
+            <div style="font-size: 3rem; margin-bottom: 1rem;">📄</div>
+            <h3>Your analysis will appear here</h3>
+            <p style="color: #94a3b8; margin-top: 0.5rem;">Upload a resume on the left to get started.</p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

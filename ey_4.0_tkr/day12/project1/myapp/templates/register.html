@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>register</title>
+</head>
+
+<body>
+    <h1>Register</h1>
+    {% if error %}
+    <p style="color:red">{{ error }}</p>
+    {% endif %}
+    <a href="/#/">home</a>
+
+    {% if not request.session.username %}
+    <a href="/login">Login</a>
+    <a href="/register">Register</a>
+    {% endif %}
+    {% if request.session.username %}
+    <a href="/logout">Logout</a>
+    {% endif %}
+
+    <form method="post">
+        {% csrf_token %}
+        user name :
+        <input type="text" name="username">
+        email :
+        <input type="email" name="email">
+        password :
+        <input type="password" name="password">
+        <input type="submit" value="Register">
+    </form>
+
+</body>
+
+</html>

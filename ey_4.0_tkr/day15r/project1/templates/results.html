@@ -1,0 +1,159 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Analysis Results - AI Resume Screening{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+    <nav class="navbar">
+        <div class="nav-brand">
+            <div class="logo-icon">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path
+                        d="M9 12L11 14L15 10M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+            </div>
+            <span>AI Resume Screening</span>
+        </div>
+        <div class="nav-user">
+            <a href="{% url 'home' %}" class="btn-back">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M19 12H5M5 12L12 19M5 12L12 5" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                Back to Home
+            </a>
+        </div>
+    </nav>
+
+    <div class="results-content">
+        <div class="results-header fade-in">
+            <h1>Resume Analysis Results</h1>
+            <p>Here's your comprehensive resume evaluation</p>
+        </div>
+
+        <div class="score-section slide-up">
+            <div class="score-card">
+                <h2>Overall Match Score</h2>
+                <div class="large-score-circle" data-score="{{ score }}">
+                    <svg class="score-ring" viewBox="0 0 200 200">
+                        <circle class="score-ring-bg" cx="100" cy="100" r="85" />
+                        <circle class="score-ring-fill" cx="100" cy="100" r="85"
+                            style="stroke-dashoffset: calc(534 - (534 * {{ score }}) / 100);" />
+                    </svg>
+                    <div class="score-content">
+                        <span class="score-number">{{ score|floatformat:0 }}%</span>
+                        <span class="score-label">Match</span>
+                    </div>
+                </div>
+                <p class="score-description">
+                    {% if score >= 80 %}
+                    Excellent! Your resume strongly matches our requirements.
+                    {% elif score >= 60 %}
+                    Good match! A few improvements could make it even better.
+                    {% elif score >= 40 %}
+                    Fair match. Consider developing the missing skills below.
+                    {% else %}
+                    Your resume needs significant improvements to match our requirements.
+                    {% endif %}
+                </p>
+            </div>
+        </div>
+
+        <div class="skills-section">
+            <div class="skills-found fade-in-delay">
+                <div class="section-header">
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M9 12L11 14L15 10M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                    <h2>Skills Found ({{ found_skills|length }})</h2>
+                </div>
+                <div class="skills-grid">
+                    {% for skill in found_skills %}
+                    <div class="skill-badge skill-found">
+                        <span class="skill-name">{{ skill.name }}</span>
+                        <span class="skill-category">{{ skill.category }}</span>
+                    </div>
+                    {% empty %}
+                    <p class="empty-message">No skills detected in your resume.</p>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="skills-missing fade-in-delay-2">
+                <div class="section-header">
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M12 9V13M12 17H12.01M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                    <h2>Skills to Develop ({{ missing_skills|length }})</h2>
+                </div>
+                <div class="skills-grid">
+                    {% for skill in missing_skills %}
+                    <div class="skill-badge skill-missing">
+                        <span class="skill-name">{{ skill.name }}</span>
+                        <span class="skill-category">{{ skill.category }}</span>
+                        <span class="skill-priority">Priority: {{ skill.priority }}/5</span>
+                    </div>
+                    {% empty %}
+                    <p class="empty-message">Great! You have all required skills.</p>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        {% if recommendations %}
+        <div class="recommendations-section fade-in">
+            <div class="section-header">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path
+                        d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <h2>How We Help You Grow</h2>
+            </div>
+            <p class="recommendations-intro">Based on your skill gaps, here are personalized learning recommendations:
+            </p>
+
+            <div class="recommendations-grid">
+                {% for rec in recommendations %}
+                <div class="recommendation-card">
+                    <div class="rec-header">
+                        <h3>{{ rec.skill }}</h3>
+                        <span class="priority-badge priority-{{ rec.priority }}">
+                            Priority {{ rec.priority }}
+                        </span>
+                    </div>
+                    <p class="rec-category">{{ rec.category }}</p>
+                    <p class="rec-resource">{{ rec.resource }}</p>
+                    <button class="btn-learn">
+                        <span>Start Learning</span>
+                        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </button>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Animate score ring on load
+    window.addEventListener('load', () => {
+        const scoreRing = document.querySelector('.score-ring-fill');
+        if (scoreRing) {
+            scoreRing.style.animation = 'fillScore 2s ease-out forwards';
+        }
+    });
+</script>
+{% endblock %}

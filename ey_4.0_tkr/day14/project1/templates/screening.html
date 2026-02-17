@@ -1,0 +1,96 @@
+{% extends 'base.html' %}
+
+{% block title %}AI Screening Tool | AI Portal{% endblock %}
+
+{% block content %}
+<div class="auth-page-wrapper">
+    <div class="auth-card-container">
+        <div class="row justify-content-center m-0">
+            <div class="col-md-8 col-lg-6">
+                <div class="card auth-card shadow-2xl p-5" style="border-radius: 40px;">
+                    <div class="text-center mb-5">
+                        <div class="d-inline-block bg-primary bg-opacity-10 p-4 rounded-circle mb-4">
+                            <i class="bi bi-cpu-fill display-4 text-primary"></i>
+                        </div>
+                        <h2 class="mb-2">AI Resume Intake</h2>
+                        <p class="text-muted">High-Performance Neural Screening System</p>
+                    </div>
+
+                    <form method="post" enctype="multipart/form-data" class="mt-2 text-start">
+                        {% csrf_token %}
+
+                        <div class="mb-4">
+                            <label class="form-label fw-bold text-dark mb-2">Target Job Description</label>
+                            {{ form.job_description }}
+                            <div class="form-text small opacity-75 mt-1">Our neural engine will match resume skills and
+                                experience against these requirements.</div>
+                        </div>
+
+                        <div class="upload-zone p-5 mb-4 text-center border-dashed rounded-4 position-relative overflow-hidden"
+                            style="border: 3px dashed #4361ee; background: rgba(67, 97, 238, 0.05); transition: all 0.3s ease;">
+                            <div class="upload-content text-center">
+                                <i class="bi bi-cloud-arrow-up display-3 text-primary mb-3"></i>
+                                <h5 class="fw-bold text-dark">Drop Resumes Here</h5>
+                                <p class="small text-muted mb-4">Support for multiple files</p>
+                                <label for="resume-input" class="btn btn-outline-primary rounded-pill px-4 fw-bold">
+                                    Browse Files
+                                </label>
+                                <input type="file" id="resume-input" name="resumes"
+                                    class="position-absolute opacity-0 top-0 start-0 w-100 h-100 cursor-pointer"
+                                    multiple required style="cursor: pointer;">
+                            </div>
+                        </div>
+
+                        <div class="row g-3 mb-4">
+                            <div class="col-6">
+                                <div class="p-3 bg-light rounded-4 text-center">
+                                    <div class="fw-bold text-primary">90+</div>
+                                    <div class="small text-muted">ATS Threshold</div>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="p-3 bg-light rounded-4 text-center">
+                                    <div class="fw-bold text-primary">NLP</div>
+                                    <div class="small text-muted">Analysis Engine</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button type="submit"
+                            class="btn btn-primary w-100 py-3 shadow-lg rounded-pill fw-bold text-uppercase letter-spacing-1">
+                            Execute Neural Screening
+                        </button>
+                    </form>
+
+                    <div class="text-center mt-5">
+                        <a href="{% url 'home' %}"
+                            class="btn btn-link text-decoration-none text-secondary small fw-bold">
+                            <i class="bi bi-arrow-left me-2"></i> RETURN TO DASHBOARD
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .border-dashed {
+        border-style: dashed !important;
+    }
+
+    .upload-zone:hover {
+        background: rgba(67, 97, 238, 0.1) !important;
+        border-color: #4cc9f0 !important;
+        transform: scale(1.02);
+    }
+
+    .letter-spacing-1 {
+        letter-spacing: 1px;
+    }
+
+    .cursor-pointer {
+        cursor: pointer;
+    }
+</style>
+{% endblock %}

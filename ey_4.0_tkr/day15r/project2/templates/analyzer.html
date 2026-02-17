@@ -1,0 +1,103 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+
+{% block title %}Resume Analyzer - AI Resume Screener{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-5 animate__animated animate__fadeInLeft">
+        <div class="glass-card p-4 mb-4">
+            <h3 class="fw-bold mb-4">Analyze Your Resume</h3>
+            <form method="POST" enctype="multipart/form-data">
+                {% csrf_token %}
+                {{ form|crispy }}
+                <div class="d-grid gap-2 mt-3">
+                    <button class="btn btn-primary" type="submit">Upload & Analyze</button>
+                </div>
+            </form>
+        </div>
+
+        <div class="glass-card p-4 animate__animated animate__fadeInUp">
+            <h5 class="fw-bold text-secondary mb-3">Company Requirements</h5>
+            <div class="d-flex flex-wrap gap-2">
+                <span class="badge bg-secondary">Python</span>
+                <span class="badge bg-secondary">Django</span>
+                <span class="badge bg-secondary">JavaScript</span>
+                <span class="badge bg-secondary">React</span>
+                <span class="badge bg-secondary">Node.js</span>
+                <span class="badge bg-secondary">MongoDB</span>
+                <span class="badge bg-secondary">AWS</span>
+                <span class="badge bg-secondary">TypeScript</span>
+                <span class="badge bg-secondary">Machine Learning</span>
+                <span class="badge bg-secondary">Docker</span>
+            </div>
+
+            <p class="mt-3 small text-white-50">Our AI scans your resume for these specific keywords and related
+                experience.</p>
+        </div>
+
+        {% if latest_resume %}
+        <div class="glass-card p-4 animate__animated animate__fadeInUp" style="animation-delay: 0.2s;">
+            <div class="d-flex align-items-center mb-3">
+                <img src="https://img.icons8.com/clouds/60/graduation-cap.png" alt="Learning Hub" class="me-2">
+                <h5 class="fw-bold mb-0">Self-Guided Hub</h5>
+            </div>
+            <p class="small text-white-50 mb-3">Want to explore our full curriculum manually? Browse all 30+ interactive
+                modules here.</p>
+            <div class="d-grid">
+                <a href="{% url 'learning_hub' %}" class="btn btn-outline-info btn-sm fw-bold">Open Full Learning
+                    Hub</a>
+            </div>
+        </div>
+        {% endif %}
+
+    </div>
+
+    <div class="col-md-7 animate__animated animate__fadeInRight">
+        <div class="glass-card p-4">
+            <h3 class="fw-bold mb-4">Latest Evaluation</h3>
+            {% if latest_resume %}
+            <div class="card bg-transparent border-light border-opacity-25 mb-3 text-white">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h5 class="card-title fw-bold mb-0">Analysis - {{ latest_resume.uploaded_at|date:"M d, Y H:i" }}
+                        </h5>
+                        <span class="badge bg-primary fs-5">{{ latest_resume.score }}/100</span>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <h6 class="fw-bold text-success">Skills Found</h6>
+                            <p class="mb-0">{{ latest_resume.skills_found|default:"None extracted" }}</p>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <h6 class="fw-bold text-danger">Missing Skills</h6>
+                            <p class="mb-0">{{ latest_resume.skills_missing|default:"None" }}</p>
+                        </div>
+                    </div>
+                    {% if latest_resume.recommendations %}
+                    <div class="mt-4 p-4 rounded shadow-sm"
+                        style="background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.05);">
+                        <div class="d-flex align-items-center mb-4 pb-2 border-bottom border-white border-opacity-10">
+                            <h5 class="fw-bold mb-0 text-info">
+                                <i class="bi bi-mortarboard-fill me-2"></i>Learning Hub
+                            </h5>
+                        </div>
+                        <div class="recommendation-text">
+                            {{ latest_resume.recommendations|safe }}
+                        </div>
+                    </div>
+                    {% endif %}
+
+                </div>
+            </div>
+            {% else %}
+            <div class="text-center py-5">
+                <img src="https://img.icons8.com/clouds/100/search.png" alt="Search">
+                <h5 class="mt-3 text-white-50">No evaluation yet. Upload a resume to start!</h5>
+            </div>
+            {% endif %}
+        </div>
+
+    </div>
+</div>
+{% endblock %}

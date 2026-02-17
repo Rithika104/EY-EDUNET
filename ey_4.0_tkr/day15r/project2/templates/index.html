@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}AI Resume Screener - Transform Your Career{% endblock %}
+
+{% block content %}
+<div class="row min-vh-100 align-items-center">
+    <div class="col-lg-6 animate__animated animate__fadeInLeft">
+        <h1 class="display-2 fw-bold mb-4">AI Powered <span style="color: var(--secondary-accent);">Resume
+                Screening</span> System.</h1>
+        <p class="lead fs-4 mb-5 text-white-50">Our AI-powered screening system evaluates your resume against top
+            industry requirements, providing instant scores and personalized growth paths.</p>
+        <div class="d-flex gap-3">
+            <a href="{% url 'register' %}" class="btn btn-primary btn-lg px-5">Register</a>
+            <a href="{% url 'login' %}" class="btn btn-outline-light btn-lg px-5">Login</a>
+        </div>
+    </div>
+    <div class="col-lg-6 d-none d-lg-block text-center animate__animated animate__fadeInRight">
+        <div class="floating">
+            <img src="https://img.icons8.com/clouds/400/resume.png" alt="Hero Image" class="img-fluid">
+        </div>
+    </div>
+</div>
+
+<div class="row py-5 mt-5">
+    <div class="col-md-4 mb-4">
+        <div class="glass-card p-4 text-center h-100">
+            <h3 class="fw-bold mb-3">AI Scoring</h3>
+            <p class="text-white-50">Get an instant score based on how well your skills match modern job descriptions.
+            </p>
+        </div>
+    </div>
+    <div class="col-md-4 mb-4">
+        <div class="glass-card p-4 text-center h-100">
+            <h3 class="fw-bold mb-3">Skill Gap Analysis</h3>
+            <p class="text-white-50">Identify exactly which skills are missing from your profile and learn how to fix
+                them.</p>
+        </div>
+    </div>
+    <div class="col-md-4 mb-4">
+        <div class="glass-card p-4 text-center h-100">
+            <h3 class="fw-bold mb-3">Growth Roadmap</h3>
+            <p class="text-white-50">We help you grow by suggesting tutorials and projects tailored to your career
+                goals.</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

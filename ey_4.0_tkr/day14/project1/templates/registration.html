@@ -1,0 +1,130 @@
+{% extends 'base.html' %}
+
+{% block title %}Register{% endblock %}
+
+{% block content %}
+<div class="auth-page-wrapper">
+    <div class="auth-card-container">
+        <div class="row justify-content-center m-0">
+            <div class="col-md-6 col-lg-5">
+                <div class="card auth-card shadow-2xl p-5">
+                    <h2 class="text-center mb-4">Create Account</h2>
+                    <p class="text-center text-muted mb-4">Join the AI Resume Screening Revolution</p>
+                    <form method="post" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <div class="form-group-custom">
+                                    <label
+                                        class="form-label fw-bold small text-uppercase text-secondary">Username</label>
+                                    <div class="position-relative">
+                                        {{ form.username }}
+                                        <i class="bi bi-person-fill"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group-custom">
+                                    <label class="form-label fw-bold small text-uppercase text-secondary">Email
+                                        Address</label>
+                                    <div class="position-relative">
+                                        {{ form.email }}
+                                        <i class="bi bi-envelope-at-fill"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <div class="form-group-custom">
+                                    <label class="form-label fw-bold small text-uppercase text-secondary">Phone
+                                        Number</label>
+                                    <div class="position-relative">
+                                        {{ form.phone_number }}
+                                        <i class="bi bi-telephone-fill"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group-custom">
+                                    <label class="form-label fw-bold small text-uppercase text-secondary">Account
+                                        Role</label>
+                                    <div class="position-relative">
+                                        {{ form.role }}
+                                        <i class="bi bi-briefcase-fill"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row g-3">
+                            <div class="col-12">
+                                <div class="form-group-custom">
+                                    <label class="form-label fw-bold small text-uppercase text-secondary">Technical
+                                        Skills</label>
+                                    <div class="position-relative">
+                                        {{ form.skills }}
+                                        <i class="bi bi-code-slash"></i>
+                                    </div>
+                                    <div class="form-text small opacity-75">List your skills (e.g. Python, SQL) for AI
+                                        evaluation.</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row g-3">
+                            <div class="col-12">
+                                <div class="form-group-custom">
+                                    <label class="form-label fw-bold small text-uppercase text-secondary">Years of
+                                        Experience</label>
+                                    <div class="position-relative">
+                                        {{ form.experience }}
+                                        <i class="bi bi-calendar-event"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <div class="form-group-custom">
+                                    <label
+                                        class="form-label fw-bold small text-uppercase text-secondary">Password</label>
+                                    <div class="position-relative">
+                                        {{ form.password }}
+                                        <i class="bi bi-lock-fill"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group-custom">
+                                    <label class="form-label fw-bold small text-uppercase text-secondary">Confirm
+                                        Password</label>
+                                    <div class="position-relative">
+                                        {{ form.confirm_password }}
+                                        <i class="bi bi-shield-lock-fill"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group-custom">
+                            <label class="form-label fw-bold small text-uppercase text-secondary">Profile Image</label>
+                            <div class="position-relative">
+                                {{ form.photo }}
+                                <i class="bi bi-image-fill"></i>
+                            </div>
+                        </div>
+
+                        <button type="submit"
+                            class="btn btn-primary w-100 py-3 mt-3 shadow-lg rounded-pill fw-bold">Sign Up for AI
+                            Access</button>
+                    </form>
+                    <p class="text-center mt-4">Already have an account? <a href="{% url 'login' %}"
+                            class="fw-bold text-primary">Login here</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

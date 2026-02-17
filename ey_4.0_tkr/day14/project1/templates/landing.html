@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+
+{% block title %}Welcome to MyWebApp{% endblock %}
+
+{% block content %}
+<div class="container pb-5">
+    <div class="row min-vh-75 align-items-center">
+        <div class="col-lg-6 text-white" style="animation: fadeIn 1s ease-out;">
+            <h1 class="display-3 fw-bold mb-4 text-white">AI Powered Resume Screening System</h1>
+            <p class="lead mb-5 opacity-75">Design and develop an AI-powered Resume Screening and Evaluation System that
+                automates the shortlisting process for recruiters.</p>
+            <div class="d-flex gap-3">
+                <a href="{% url 'register' %}"
+                    class="btn btn-light btn-lg px-4 rounded-pill fw-bold text-primary">Register</a>
+                <a href="{% url 'login' %}" class="btn btn-outline-light btn-lg px-4 rounded-pill fw-bold">Login Now</a>
+            </div>
+        </div>
+        <div class="col-lg-6 d-none d-lg-block">
+            <div class="card p-0 overflow-hidden border-0 shadow-2xl"
+                style="border-radius: 30px; transform: rotate(2deg);">
+                <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=80"
+                    class="img-fluid" alt="Community">
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-5 pt-5 text-white">
+        <div class="col-md-4 mb-4">
+            <div class="text-center p-4 glass-card">
+                <i class="bi bi-cpu-fill fs-1 mb-3"></i>
+                <h4>NLP Extraction</h4>
+                <p class="small opacity-75">Automatically extract skills, experience, and education from PDF/DOCX
+                    resumes using NLP.</p>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="text-center p-4 glass-card">
+                <i class="bi bi-graph-up-arrow fs-1 mb-3"></i>
+                <h4>Semantic Matching</h4>
+                <p class="small opacity-75">Calculate relevance scores based on job descriptions and experience for
+                    top-tier shortlisting.</p>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="text-center p-4 glass-card">
+                <i class="bi bi-person-check-fill fs-1 mb-3"></i>
+                <h4>Bias-Free Evaluation</h4>
+                <p class="small opacity-75">Ensure fair candidate scoring by masking sensitive data and focusing on
+                    qualifications.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .glass-card {
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 20px;
+        transition: transform 0.3s ease;
+    }
+
+    .glass-card:hover {
+        transform: translateY(-10px);
+        background: rgba(255, 255, 255, 0.15);
+    }
+
+    .min-vh-75 {
+        min-height: 75vh;
+    }
+</style>
+{% endblock %}

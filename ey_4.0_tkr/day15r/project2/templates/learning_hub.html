@@ -1,0 +1,136 @@
+{% extends 'base.html' %}
+
+{% block title %}Learning Hub - AI Resume Screener{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-10 text-center py-5 animate__animated animate__fadeIn">
+        <h1 class="display-4 fw-bold mb-3">Skill Discovery Hub</h1>
+        <p class="lead text-white-50">Choose a technology and a difficulty level to start your interactive learning
+            journey.</p>
+    </div>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-md-6 mb-5">
+        <div class="glass-card p-5 animate__animated animate__fadeInUp">
+            <div class="mb-4">
+                <label for="skill-select" class="form-label fw-bold mb-3 d-block text-center fs-5">1. Select
+                    Technology</label>
+                <select id="skill-select" class="form-select form-select-lg bg-dark text-white border-info mb-4"
+                    style="background: rgba(0,0,0,0.3) !important;">
+                    <option value="" selected disabled>Choose a skill...</option>
+                    {% for skill in skills %}
+                    <option value="{{ skill|lower }}">{{ skill }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="mb-5">
+                <label class="form-label fw-bold mb-3 d-block text-center fs-5">2. Select Your Level</label>
+                <div class="d-flex flex-column gap-3" id="level-selection">
+                    <button type="button"
+                        class="btn btn-outline-success btn-lg py-3 level-btn d-flex align-items-center justify-content-between px-4"
+                        data-level="beginner">
+                        <div>
+                            <span class="d-block fw-bold text-start">Beginner</span>
+                            <small class="text-white-50">Master the foundations</small>
+                        </div>
+                        <i class="bi bi-star"></i>
+                    </button>
+
+                    <button type="button"
+                        class="btn btn-outline-warning btn-lg py-3 level-btn d-flex align-items-center justify-content-between px-4"
+                        data-level="intermediate">
+                        <div>
+                            <span class="d-block fw-bold text-start">Intermediate</span>
+                            <small class="text-white-50">Build complex applications</small>
+                        </div>
+                        <i class="bi bi-star-half"></i>
+                    </button>
+
+                    <button type="button"
+                        class="btn btn-outline-danger btn-lg py-3 level-btn d-flex align-items-center justify-content-between px-4"
+                        data-level="advance">
+                        <div>
+                            <span class="d-block fw-bold text-start">Advanced</span>
+                            <small class="text-white-50">Master professional patterns</small>
+                        </div>
+                        <i class="bi bi-star-fill"></i>
+                    </button>
+                </div>
+            </div>
+
+            <button id="start-course" class="btn btn-info btn-lg w-100 py-3 fw-bold disabled" onclick="startCourse()">
+                Start Interactive Module
+            </button>
+        </div>
+    </div>
+</div>
+
+<script>
+    let selectedSkill = '';
+    let selectedLevel = '';
+
+    document.getElementById('skill-select').addEventListener('change', (e) => {
+        selectedSkill = e.target.value;
+        validateSelection();
+    });
+
+    const levelButtons = document.querySelectorAll('.level-btn');
+    levelButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+            // Remove active state from all
+            levelButtons.forEach(b => {
+                b.classList.remove('active');
+                if (b.dataset.level === 'beginner') b.classList.replace('btn-success', 'btn-outline-success');
+                if (b.dataset.level === 'intermediate') b.classList.replace('btn-warning', 'btn-outline-warning');
+                if (b.dataset.level === 'advance') b.classList.replace('btn-danger', 'btn-outline-danger');
+            });
+
+            // Set active state
+            btn.classList.add('active');
+            if (btn.dataset.level === 'beginner') btn.classList.replace('btn-outline-success', 'btn-success');
+            if (btn.dataset.level === 'intermediate') btn.classList.replace('btn-outline-warning', 'btn-warning');
+            if (btn.dataset.level === 'advance') btn.classList.replace('btn-outline-danger', 'btn-danger');
+
+            selectedLevel = btn.dataset.level;
+            validateSelection();
+        });
+    });
+
+    function validateSelection() {
+        const startBtn = document.getElementById('start-course');
+        if (selectedSkill && selectedLevel) {
+            startBtn.classList.remove('disabled');
+        } else {
+            startBtn.classList.add('disabled');
+        }
+    }
+
+    function startCourse() {
+        if (selectedSkill && selectedLevel) {
+            window.location.href = `/learning/${selectedSkill}/${selectedLevel}/`;
+        }
+    }
+</script>
+
+<style>
+    .level-btn {
+        transition: all 0.3s ease;
+        border-width: 2px;
+    }
+
+    .level-btn:hover {
+        transform: translateX(10px);
+    }
+
+    .level-btn.active {
+        color: white !important;
+    }
+
+    .level-btn.btn-outline-warning.active {
+        color: #000 !important;
+    }
+</style>
+{% endblock %}

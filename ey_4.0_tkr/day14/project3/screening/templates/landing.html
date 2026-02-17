@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="glass-card" style="max-width: 800px; text-align: center;">
+    <h1
+        style="font-size: 3.5rem; margin-bottom: 1rem; background: linear-gradient(to right, #6366f1, #a855f7); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">
+        AI powered resume screening system
+    </h1>
+    <p style="font-size: 1.2rem; color: #94a3b8; margin-bottom: 3rem; line-height: 1.6;">
+        Revolutionizing the way you hire. Our AI-powered system evaluates resumes, provides scores, and helps candidates
+        bridge their skill gaps.
+    </p>
+
+    <div style="display: flex; gap: 2rem; justify-content: center;">
+        <a href="{% url 'registration' %}" class="btn-primary"
+            style="text-decoration: none; display: inline-block; width: 200px;">register</a>
+        <a href="{% url 'login' %}"
+            style="text-decoration: none; display: inline-block; width: 200px; padding: 1rem; border: 1px solid var(--primary); border-radius: 10px; color: white; font-weight: 600; transition: 0.3s;"
+            onmouseover="this.style.background='rgba(99, 102, 241, 0.1)'"
+            onmouseout="this.style.background='transparent'">Login</a>
+    </div>
+
+    <div style="margin-top: 4rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem;">
+        <div class="feature-card"
+            style="padding: 1.5rem; background: rgba(255,255,255,0.03); border-radius: 15px; border: 1px solid var(--glass-border);">
+            <div style="font-size: 2rem; margin-bottom: 0.5rem;">⚡</div>
+            <h4>Instant Scoring</h4>
+            <p style="font-size: 0.8rem; color: #94a3b8; margin-top: 0.5rem;">Get immediate feedback on resume quality.
+            </p>
+        </div>
+        <div class="feature-card"
+            style="padding: 1.5rem; background: rgba(255,255,255,0.03); border-radius: 15px; border: 1px solid var(--glass-border);">
+            <div style="font-size: 2rem; margin-bottom: 0.5rem;">🎯</div>
+            <h4>Skill Match</h4>
+            <p style="font-size: 0.8rem; color: #94a3b8; margin-top: 0.5rem;">Identify gaps against company
+                requirements.</p>
+        </div>
+        <div class="feature-card"
+            style="padding: 1.5rem; background: rgba(255,255,255,0.03); border-radius: 15px; border: 1px solid var(--glass-border);">
+            <div style="font-size: 2rem; margin-bottom: 0.5rem;">🚀</div>
+            <h4>Career Path</h4>
+            <p style="font-size: 0.8rem; color: #94a3b8; margin-top: 0.5rem;">Personalized suggestions for skill
+                improvement.</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

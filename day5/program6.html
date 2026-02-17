@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CSS Variables Only</title>
+  <style>
+    :root {
+      --li: pink;
+      --lh: lightblue;
+      --lt: white;
+    }
+
+    body {
+      background-color: var(--li);
+    }
+
+    h1 {
+      color: var(--lt);
+    }
+
+    h2 {
+      border-bottom: 2px solid var(--lh);
+    }
+
+    .container {
+      color: var(--lh);
+      background-color: var(--li);
+      padding: 15px;
+    }
+
+    button {
+      background-color: var(--li);
+      color: var(--lh);
+      border: 1px solid var(--lt);
+      padding: 10px 15px;
+    }
+
+    button:hover {
+      background-color: var(--lh);
+      color: var(--li);
+    }
+  </style>
+</head>
+<body>
+  <h1>The Traditional Way</h1>
+
+  <div class="container">
+    <p>
+      Lorem ipsum dolor, sit amet consectetur adipisicing elit. Corrupti
+      assumenda magnam enim ipsum fuga exercitationem modi quo? Non veritatis
+      fuga ad, nostrum, dolorum pariatur molestias provident odit numquam
+      doloremque explicabo.
+    </p>
+    <p>
+      Lorem ipsum dolor sit amet consectetur adipisicing elit. Impedit dolor
+      nam blanditiis quas facere aliquid cupiditate nisi corporis! Odit quas
+      facilis nesciunt quod, quam enim iusto voluptas consequatur porro
+      similique.
+    </p>
+    <p>
+      <button>variable</button>
+    </p>
+  </div>
+</body>
+</html>

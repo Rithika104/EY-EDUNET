@@ -1,0 +1,54 @@
+{% extends 'core/base.html' %}
+
+{% block content %}
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+    <h1>Ranking for: {{ jd.title }}</h1>
+    <a href="{% url 'upload_resumes' jd.id %}" class="btn btn-primary">+ Upload More</a>
+</div>
+
+<div class="card">
+    <table>
+        <thead>
+            <tr>
+                <th>Candidate Name</th>
+                <th>Matched Skills</th>
+                <th>Score</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for resume in resumes %}
+            <tr>
+                <td>{{ resume.candidate_name }}</td>
+                <td>
+                    {% if resume.extracted_skills %}
+                    {% for skill in resume.extracted_skills.split %}
+                    <span class="badge badge-success" style="font-size: 0.75rem;">{{ skill|cut:',' }}</span>
+                    {% endfor %}
+                    {% else %}
+                    <span style="color: var(--text-secondary);">No direct matches</span>
+                    {% endif %}
+                </td>
+                <td>
+                    <div style="display: flex; align-items: center; gap: 1rem;">
+                        <div class="score-bar" style="width: 100px;">
+                            <div class="score-fill" style="width: {{ resume.score }}%;"></div>
+                        </div>
+                        <strong>{{ resume.score|floatformat:1 }}%</strong>
+                    </div>
+                </td>
+                <td>
+                    <a href="{{ resume.file.url }}" class="btn"
+                        style="padding: 0.5rem 1rem; border: 1px solid var(--glass-border); color: white;">View
+                        Resume</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="4" style="text-align: center; padding: 3rem;">No candidates processed yet.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

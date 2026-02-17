@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day 7</title>
+</head>
+<body>
+    <!-- <pre>
+    <h1>Addition of two numbers</h1>
+    first number
+    <input type="text" name="fnum" id="fnum">
+    second number
+    <input type="text" name="snum" id="snum">
+     <button onclick="add()">add</button> 
+     <button onclick="sub()">substract</button>  
+     <button onclick="mul()">multiply</button>  
+     <button onclick="mul()">divide</button>  
+
+    <p id="result"></p>
+    </pre>
+
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day 7</title>
+</head>
+<body>
+    <pre>
+    <h1>Addition of two numbers</h1>
+    first number
+    <input type="text" name="fnum" id="fnum">
+    second number
+    <input type="text" name="snum" id="snum">
+     <button onclick="add()">add</button> 
+     <button onclick="sub()">substract</button>  
+     <button onclick="mul()">multiply</button>  
+     <button onclick="mul()">divide</button>  
+
+    <p id="result"></p>
+    </pre>
+    <script>
+        function add(){
+       var a=parseInt(document.getElementById("fnum").value);
+        var b=parseInt(document.getElementById("snum").value);
+        var c=a+b;
+         document.getElementById("result").innerHTML="The sum is :"+c;
+        }
+        function sub(){
+       var a=parseInt(document.getElementById("fnum").value);
+        var b=parseInt(document.getElementById("snum").value);
+        var c=a-b;
+         document.getElementById("result").innerHTML="The difference is :"+c;
+        }
+        function mul(){
+       var a=parseInt(document.getElementById("fnum").value);
+        var b=parseInt(document.getElementById("snum").value);
+        var c=a*b;
+         document.getElementById("result").innerHTML="The multiple is :"+c;
+        }
+        function div(){
+       var a=parseInt(document.getElementById("fnum").value);
+        var b=parseInt(document.getElementById("snum").value);
+        var c=a/b;
+         document.getElementById("result").innerHTML="The divisor is :"+c;
+        }
+
+
+
+        //setInterval method
+
+        // setInterval(myTimer, 5000);
+
+        // function myTimer(){
+        // const d = new Date();
+        // document.getElementById("demo").innerHTML = d.toLocaleTimeString();
+        // }  -->
+
+        <h2>Simple Calculator</h2>
+
+    <!-- Input Boxes -->
+     <input type="text" id="num1" readonly placeholder="First number">
+     <input type="text" id="num2" readonly placeholder="Second number">
+     <br><br>
+
+     <!-- Number buttons -->
+      <div>
+        <button onclick="enterNumber(1)">1</button>
+        <button onclick="enterNumber(2)">2</button>
+        <button onclick="enterNumber(3)">3</button>
+        <br>
+        <button onclick="enterNumber(4)">4</button>
+        <button onclick="enterNumber(5)">5</button>
+        <button onclick="enterNumber(6)">6</button>
+        <br>
+        <button onclick="enterNumber(7)">7</button>
+        <button onclick="enterNumber(8)">8</button>
+        <button onclick="enterNumber(9)">9</button>
+        <br>
+        <button onclick="enterNumber(0)">0</button>
+      </div>
+
+      <br>
+
+      <!-- operation buttons -->
+
+      <button onclick="calculate('add')">+</button>
+      <button onclick="calculate('sub')">-</button>
+      <button onclick="calculate('mul')">*</button>
+      <button onclick="calculate('div')">/</button>
+
+      <p id="result"></p>
+
+       <!-- when number button is clicked  -->
+        function enterNumber(num){Input}
+
+</script>
+</body>
+</html>
+    
+        

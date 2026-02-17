@@ -1,0 +1,29 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>home</title>
+    <link rel="stylesheet" href="{% static 'myapp/style.css %'}">
+ <style>
+        h1{
+            background: pink;
+            color: blueviolet;
+            padding: 10px;
+            text-align: center;
+
+        }
+    </style>
+</head>
+<body>
+     <h1>welcome to the django template</h1>
+    <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Mollitia nisi nobis nesciunt ipsum officiis illo, cumque odit pariatur, facere voluptatem similique suscipit velit quasi? Enim sint a asperiores nisi blanditiis!
+    Ducimus placeat cum, laudantium voluptas excepturi nisi fuga libero aliquam omnis dolores non pariatur minima incidunt recusandae magni aspernatur porro sunt numquam voluptatibus reiciendis natus qui et ipsa! Voluptatibus, tempore.
+    Sunt dolores dolore exercitationem deleniti. Tempora vero, consequuntur sequi reprehenderit qui dolorem quaerat fugit ratione autem quas possimus ex quam molestiae ducimus repellendus aut velit, deleniti eum, laboriosam excepturi asperiores.
+    Temporibus ex nam saepe velit molestiae obcaecati cum quae hic culpa necessitatibus doloruma dolorem explicabo accusantium rem, perspiciatis commodi nesciunt optio repudiandae magnam veritatis omnis ipsum! Natus provident voluptatibus nesciunt.
+    Sint error sequi eligendi nostrum mollitia officia maxime distinctio delectus fugiat, voluptas, atque dolorum deserunt incidunt hic eius ab nemo ad ipsam ipsum quis quia velit architecto natus dolor. Accusantium?</p>
+    <img src="{% static 'myapp/img.png' %}" width="100%" alt="">
+    <a href=""{%url 'about' %}">about</a>
+</body>
+</html>

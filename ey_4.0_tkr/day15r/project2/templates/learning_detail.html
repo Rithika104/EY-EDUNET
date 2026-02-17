@@ -1,0 +1,231 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <!-- Lesson Header -->
+            <div class="glass-card p-5 mb-4 animate__animated animate__fadeIn">
+                <div class="d-flex align-items-center mb-4">
+                    <div class="badge bg-info p-2 me-3">
+                        <i class="bi bi-book fs-4"></i>
+                    </div>
+                    <div>
+                        <h2 class="display-5 fw-bold mb-0">{{ lesson.title }}</h2>
+                        <span
+                            class="badge {% if level == 'beginner' %}bg-success{% elif level == 'intermediate' %}bg-warning text-dark{% else %}bg-danger{% endif %} mt-2 text-uppercase">
+                            {{ level }} Module
+                        </span>
+                    </div>
+                </div>
+
+                <p class="lead text-white-50 mb-4">{{ lesson.introduction }}</p>
+
+                {% if lesson.detailed_description %}
+                <div class="mb-4">
+                    <p class="text-white-50">{{ lesson.detailed_description }}</p>
+                </div>
+                {% endif %}
+
+                <div class="row mb-4">
+                    {% if lesson.estimated_duration %}
+                    <div class="col-md-6 mb-3">
+                        <div class="d-flex align-items-center mb-2">
+                            <i class="bi bi-clock-history text-warning me-2 fs-5"></i>
+                            <h5 class="fw-bold mb-0">Duration</h5>
+                        </div>
+                        <p class="text-white-50 ms-4 mb-0">{{ lesson.estimated_duration }}</p>
+                    </div>
+                    {% endif %}
+
+                    {% if lesson.prerequisites %}
+                    <div class="col-md-6 mb-3">
+                        <div class="d-flex align-items-center mb-2">
+                            <i class="bi bi-exclamation-circle text-info me-2 fs-5"></i>
+                            <h5 class="fw-bold mb-0">Prerequisites</h5>
+                        </div>
+                        <ul class="text-white-50 ms-4 mb-0">
+                            {% for req in lesson.prerequisites %}
+                            <li>{{ req }}</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                    {% endif %}
+                </div>
+
+                <div class="row mb-4">
+                    {% if lesson.key_topics %}
+                    <div class="col-md-6 mb-4">
+                        <h5 class="fw-bold mb-3" style="color: var(--bs-info);">Key Topics</h5>
+                        <div class="d-flex flex-wrap gap-2">
+                            {% for topic in lesson.key_topics %}
+                            <span class="badge bg-dark border border-secondary text-white-50 fw-normal p-2">
+                                <i class="bi bi-hash me-1 text-info"></i>{{ topic }}
+                            </span>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    {% endif %}
+
+                    {% if lesson.learning_outcomes %}
+                    <div class="col-md-6 mb-4">
+                        <h5 class="fw-bold mb-3 text-success">What You'll Learn</h5>
+                        <ul class="list-unstyled text-white-50">
+                            {% for outcome in lesson.learning_outcomes %}
+                            <li class="mb-2 d-flex">
+                                <i class="bi bi-check2-circle text-success me-2 mt-1"></i>
+                                <span>{{ outcome }}</span>
+                            </li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                    {% endif %}
+                </div>
+
+                <hr class="border-secondary mb-4">
+
+                <!-- Lesson Content -->
+                <div class="lesson-body text-white">
+                    {{ lesson.content|safe }}
+                </div>
+            </div>
+
+            <!-- Quiz Section -->
+            <div id="quiz-section" class="glass-card p-5 animate__animated animate__fadeInUp"
+                style="animation-delay: 0.2s;">
+                <h3 class="fw-bold mb-4"><i class="bi bi-patch-check text-info me-2"></i>Knowledge Check</h3>
+                <p class="text-white-50 mb-4">Test your understanding of the module by answering the questions below.
+                </p>
+
+                <div id="quiz-container">
+                    {% for q in lesson.quiz %}
+                    <div class="quiz-item mb-5 p-4 rounded"
+                        style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.05);">
+                        <h5 class="mb-3">Q{{ forloop.counter }}: {{ q.question }}</h5>
+                        <div class="options-list d-grid gap-2">
+                            {% for option in q.options %}
+                            <button class="btn btn-outline-light text-start quiz-option"
+                                data-question="{{ forloop.parentloop.index0 }}" data-option="{{ forloop.index0 }}"
+                                onclick="selectOption(this)">
+                                {{ option }}
+                            </button>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    {% endfor %}
+
+                    <button id="submit-quiz" class="btn btn-info btn-lg w-100 fw-bold" onclick="submitQuiz()">Submit
+                        Answers</button>
+
+                    <div id="quiz-results" class="mt-4 p-4 rounded text-center d-none">
+                        <h4 id="result-score" class="fw-bold mb-2"></h4>
+                        <p id="result-msg" class="mb-3"></p>
+                        <a href="{% url 'analyzer' %}" class="btn btn-outline-info">Return to Analyzer</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .lesson-body h5 {
+        color: var(--secondary-accent);
+        margin-top: 1.5rem;
+        font-weight: 700;
+    }
+
+    .lesson-body code {
+        background: rgba(255, 255, 255, 0.1);
+        padding: 0.2rem 0.4rem;
+        border-radius: 4px;
+        color: #f8f8f2;
+        font-family: 'Courier New', Courier, monospace;
+    }
+
+    .quiz-option.active {
+        background: var(--secondary-accent) !important;
+        color: #000 !important;
+        border-color: var(--secondary-accent) !important;
+    }
+
+    .quiz-option.correct {
+        background: #198754 !important;
+        color: #fff !important;
+        border-color: #198754 !important;
+    }
+
+    .quiz-option.incorrect {
+        background: #dc3545 !important;
+        color: #fff !important;
+        border-color: #dc3545 !important;
+    }
+</style>
+
+<script>
+    const quizData = {{ lesson.quiz| safe }};
+    let userAnswers = {};
+
+    function selectOption(btn) {
+        const questionIdx = btn.dataset.question;
+        const parent = btn.parentElement;
+
+        // Remove active from all siblings
+        parent.querySelectorAll('.quiz-option').forEach(opt => opt.classList.remove('active'));
+
+        // Add active to clicked
+        btn.classList.add('active');
+        userAnswers[questionIdx] = parseInt(btn.dataset.option);
+    }
+
+    function submitQuiz() {
+        if (Object.keys(userAnswers).length < quizData.length) {
+            alert("Please answer all questions before submitting.");
+            return;
+        }
+
+        let score = 0;
+        quizData.forEach((q, idx) => {
+            const isCorrect = userAnswers[idx] === q.answer;
+            if (isCorrect) score++;
+
+            // Highlight options
+            const options = document.querySelectorAll(`.quiz-option[data-question="${idx}"]`);
+            options.forEach(opt => {
+                const optIdx = parseInt(opt.dataset.option);
+                opt.disabled = true;
+                opt.classList.remove('active');
+
+                if (optIdx === q.answer) {
+                    opt.classList.add('correct');
+                } else if (optIdx === userAnswers[idx] && !isCorrect) {
+                    opt.classList.add('incorrect');
+                }
+            });
+        });
+
+        // Show results
+        const resultDiv = document.getElementById('quiz-results');
+        const scoreH4 = document.getElementById('result-score');
+        const msgP = document.getElementById('result-msg');
+        const submitBtn = document.getElementById('submit-quiz');
+
+        submitBtn.classList.add('d-none');
+        resultDiv.classList.remove('d-none');
+
+        const percentage = (score / quizData.length) * 100;
+        scoreH4.innerText = `You scored ${score} out of ${quizData.length} (${percentage}%)`;
+
+        if (percentage === 100) {
+            msgP.innerText = "Fantastic! You've mastered this module.";
+        } else if (percentage >= 50) {
+            msgP.innerText = "Good job! You've grasped the core concepts.";
+        } else {
+            msgP.innerText = "Keep practicing! Review the material and try again.";
+        }
+
+        resultDiv.scrollIntoView({ behavior: 'smooth' });
+    }
+</script>
+{% endblock %}

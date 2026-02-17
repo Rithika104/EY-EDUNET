@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+
+{% block title %}Login - AI Resume Screener{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center align-items-center" style="min-height: 80vh;">
+    <div class="col-md-5">
+        <div class="glass-card p-5 animate__animated animate__fadeInUp">
+            <h2 class="text-center mb-4 fw-bold">Login</h2>
+            <form method="POST">
+
+                {% csrf_token %}
+                {{ form|crispy }}
+                <div class="d-grid gap-2 mt-4">
+                    <button class="btn btn-primary fs-5 fw-bold" type="submit">Login</button>
+                </div>
+            </form>
+            <div class="text-center mt-4">
+                <small class="text-muted">Don't have an account? <a href="{% url 'register' %}"
+                        style="color: var(--secondary-accent);">Sign Up</a></small>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>5 Mini JavaScript Projects</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+      background: skyblue;
+    }
+    .project {
+      background: pink;
+      padding: 20px;
+      margin-bottom: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    h2 {
+      margin-top: 0;
+      color: #333;
+    }
+    input, button {
+      padding: 8px;
+      margin: 5px 0;
+      border-radius: 5px;
+      border: 1px solid skyblue;
+    }
+    button {
+      background: #4a4aff;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #3333cc;
+    }
+    p {
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. Add Two Numbers -->
+  <div class="project">
+    <h2>1. Add Two Numbers</h2>
+    <p>Problem: Take two numbers as input and display their sum.</p>
+    <input type="number" id="num1" placeholder="Enter first number">
+    <input type="number" id="num2" placeholder="Enter second number">
+    <button onclick="addNumbers()">Add</button>
+    <p id="sumResult"></p>
+  </div>
+
+  <!-- 2. Check Even or Odd -->
+  <div class="project">
+    <h2>2. Check Even or Odd</h2>
+    <p>Problem: Enter a number and check whether it is even or odd.</p>
+    <input type="number" id="checkNum" placeholder="Enter a number">
+    <button onclick="checkEvenOdd()">Check</button>
+    <p id="evenOddResult"></p>
+  </div>
+
+  <!-- 3. Reverse a String -->
+  <div class="project">
+    <h2>3. Reverse a String</h2>
+    <p>Problem: Enter a word and display its reverse.</p>
+    <input type="text" id="strInput" placeholder="Enter a string">
+    <button onclick="reverseString()">Reverse</button>
+    <p id="reverseResult"></p>
+  </div>
+
+  <!-- 4. Multiplication Table -->
+  <div class="project">
+    <h2>4. Multiplication Table</h2>
+    <p>Problem: Enter a number and generate its multiplication table (1–10).</p>
+    <input type="number" id="tableNum" placeholder="Enter a number">
+    <button onclick="generateTable()">Generate</button>
+    <pre id="tableResult"></pre>
+  </div>
+
+  <!-- 5. Simple Counter -->
+  <div class="project">
+    <h2>5. Simple Counter</h2>
+    <p>Problem: Create a counter that increases and decreases on button clicks.</p>
+    <button onclick="decrease()">-</button>
+    <span id="counterValue">0</span>
+    <button onclick="increase()">+</button>
+  </div>
+
+  <script>
+    // 1. Add Two Numbers
+    function addNumbers() {
+      let n1 = parseFloat(document.getElementById('num1').value);
+      let n2 = parseFloat(document.getElementById('num2').value);
+      let sum = n1 + n2;
+      document.getElementById('sumResult').innerText = "Sum = " + sum;
+    }
+
+    // 2. Check Even or Odd
+    function checkEvenOdd() {
+      let num = parseInt(document.getElementById('checkNum').value);
+      let result = (num % 2 === 0) ? "Even" : "Odd";
+      document.getElementById('evenOddResult').innerText = result;
+    }
+
+    // 3. Reverse a String
+    function reverseString() {
+      let str = document.getElementById('strInput').value;
+      let reversed = str.split("").reverse().join("");
+      document.getElementById('reverseResult').innerText = "Reversed: " + reversed;
+    }
+
+    // 4. Multiplication Table
+    function generateTable() {
+      let num = parseInt(document.getElementById('tableNum').value);
+      let output = "";
+      for (let i = 1; i <= 10; i++) {
+        output += ${num} x ${i} = ${num * i}\n;
+      }
+      document.getElementById('tableResult').innerText = output;
+    }
+
+    // 5. Simple Counter
+    let counter = 0;
+    function increase() {
+      counter++;
+      document.getElementById('counterValue').innerText = counter;
+    }
+    function decrease() {
+      counter--;
+      document.getElementById('counterValue').innerText = counter;
+    }
+  </script>
+
+</body>
+</html>

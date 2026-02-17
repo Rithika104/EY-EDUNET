@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+
+{% block title %}Register - AI Resume Screener{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center align-items-center" style="min-height: 80vh;">
+    <div class="col-md-6 text-center d-none d-md-block animate__animated animate__fadeInLeft">
+        <h1 class="display-4 fw-bold mb-4">Resume <span style="color: var(--secondary-accent);">Evaluator</span></h1>
+        <p class="lead mb-4">Get your resume evaluated by our advanced AI and find the perfect match for your career.
+        </p>
+        <div class="floating">
+            <img src="https://img.icons8.com/clouds/200/resume.png" alt="Resume Icon">
+        </div>
+    </div>
+    <div class="col-md-5">
+        <div class="glass-card p-5 animate__animated animate__zoomIn">
+            <h2 class="text-center mb-4 fw-bold">Register</h2>
+            <form method="POST">
+
+                {% csrf_token %}
+                {{ form|crispy }}
+                <div class="d-grid gap-2 mt-4">
+                    <button class="btn btn-primary fs-5 fw-bold" type="submit">Register Now</button>
+                </div>
+            </form>
+            <div class="text-center mt-4">
+                <small class="text-muted">Already have an account? <a href="{% url 'login' %}"
+                        style="color: var(--secondary-accent);">Log In</a></small>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

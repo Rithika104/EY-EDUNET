@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block title %}Login{% endblock %}
+
+{% block content %}
+<div class="auth-page-wrapper">
+    <div class="auth-card-container">
+        <div class="row justify-content-center m-0">
+            <div class="col-md-6 col-lg-5 col-xl-4">
+                <div class="card auth-card shadow-2xl p-5">
+                    <h2 class="text-center mb-4">Login</h2>
+                    <p class="text-center text-muted mb-4">Welcome back to the AI Screening System</p>
+                    <form method="post">
+                        {% csrf_token %}
+                        <div class="form-group-custom">
+                            <label class="form-label fw-bold small text-uppercase text-secondary">Username or Login
+                                ID</label>
+                            <div class="position-relative">
+                                <input type="text" name="username" class="form-control form-control-icon"
+                                    placeholder="your_login_id" required>
+                                <i class="bi bi-person-fill"></i>
+                            </div>
+                        </div>
+                        <div class="form-group-custom">
+                            <label class="form-label fw-bold small text-uppercase text-secondary">Password</label>
+                            <div class="position-relative">
+                                <input type="password" name="password" class="form-control form-control-icon"
+                                    placeholder="••••••••" required>
+                                <i class="bi bi-lock-fill"></i>
+                            </div>
+                        </div>
+                        <button type="submit"
+                            class="btn btn-primary w-100 py-3 mt-3 shadow-lg rounded-pill fw-bold">Sign In to AI
+                            Portal</button>
+                    </form>
+                    <p class="text-center mt-4">Don't have an account? <a href="{% url 'register' %}"
+                            class="fw-bold text-primary">Register here</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard - AI Resume Screener{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12 text-center py-5 animate__animated animate__fadeIn">
+        <h1 class="display-4 fw-bold mb-3">Welcome, {{ user.username }}!</h1>
+        <p class="lead text-white-50">Manage your resumes and track your career growth from one place.</p>
+    </div>
+</div>
+
+<div class="row mt-4 justify-content-center">
+    <div class="col-md-8 animate__animated animate__fadeInUp">
+        <div class="glass-card p-5 h-100 text-center d-flex flex-column align-items-center justify-content-center">
+            <img src="https://img.icons8.com/clouds/150/search.png" alt="Analyzer Icon" class="mb-3">
+            <h2 class="fw-bold">Resume Analyzer</h2>
+            <p class="lead text-white-50 mb-4">Analyze your resume and get instant feedback on your skills and matching
+                score.</p>
+            <a href="{% url 'analyzer' %}" class="btn btn-primary btn-lg px-5 mt-auto">Start Analysis</a>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

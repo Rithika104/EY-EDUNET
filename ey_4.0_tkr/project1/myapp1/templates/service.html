@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Services</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4F46E5;
+            --primary-hover: #4338ca;
+            --text-main: #111827;
+            --text-secondary: #4b5563;
+            --bg-color: #F3F4F6;
+            --card-bg: #FFFFFF;
+            --radius: 12px;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+        }
+
+        .container {
+            background-color: var(--card-bg);
+            padding: 3rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            max-width: 800px;
+            width: 100%;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        .container:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: var(--text-main);
+            letter-spacing: -0.025em;
+            position: relative;
+            display: inline-block;
+        }
+
+        h1::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background-color: var(--primary);
+            border-radius: 2px;
+            transition: width 0.3s ease;
+        }
+
+        .container:hover h1::after {
+            width: 100px;
+        }
+
+        p {
+            margin-bottom: 1.25rem;
+            color: var(--text-secondary);
+            font-size: 1.125rem;
+        }
+
+        p:last-of-type {
+            margin-bottom: 0;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 640px) {
+            body {
+                padding: 1rem;
+            }
+
+            .container {
+                padding: 2rem;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>Our Services</h1>
+        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Explicabo tenetur cupiditate nesciunt possimus modi,
+            similique amet sint laborum provident pariatur, illo, aut temporibus hic molestiae odit quam minima ipsam?
+            Quasi.</p>
+        <p>Sint praesentium fugit magni enim adipisci voluptatibus, quod at exercitationem ut suscipit, reprehenderit
+            recusandae tempore voluptatum repellat, possimus iure dolorum sequi? Nulla deserunt omnis rem ratione! A
+            excepturi dicta suscipit!</p>
+        <p>Repudiandae soluta rerum quia laboriosam. Omnis, blanditiis a expedita odit optio assumenda, voluptas
+            quibusdam ratione cumque, facere eveniet! Modi blanditiis quidem quia nisi accusamus ipsam quos nulla.
+            Aperiam, nemo in!</p>
+        <p>Earum qui maiores, optio, laborum iusto eum dolorum numquam illo veritatis animi itaque cum magnam quis
+            accusamus impedit illum eligendi mollitia praesentium repellendus sunt magni, at alias. Alias, sit pariatur!
+        </p>
+        <p>Tempore ratione, minus quae amet sapiente impedit id fugit repellat atque debitis animi neque distinctio
+            aliquid excepturi esse eum consequatur provident sequi, cumque veritatis, culpa recusandae labore.
+            Distinctio, ab expedita.</p>
+    </div>
+</body>
+
+</html>

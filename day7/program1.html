@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Beautiful Calculator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: linear-gradient(to right, whitesmoke, yellowgreen);
+      margin: 0;
+      background-image:url(https://img.favpng.com/6/0/3/hello-kitty-gif-tenor-hug-cat-png-favpng-2KLP23uHNnQZ9DYTi4xQSLyiR.jpg);
+      background-position: Right center ;
+      background: size 1000px; ;
+      background-repeat:no-repeat ;
+      background-attachment: fixed;
+    }
+
+    .calculator {
+      background: whitesmoke;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgb(255, 0, 51);
+      text-align: center;
+      width: 250px;
+    }
+
+    h2 {
+      margin-bottom: 15px;
+      color: aliceblue;
+    }
+
+    input {
+      width: 90%;
+      padding: 10px;
+      margin-bottom: 15px;
+      font-size: 18px;
+      text-align: right;
+      border: 2px solid papayawhip;
+      border-radius: 8px;
+      outline: none;
+      transition: 0.3s;
+    }
+
+    input:focus {
+      border-color: palevioletred;
+    }
+
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 15px;
+    }
+
+    .buttons button,
+    .ops button {
+      padding: 15px;
+      font-size: 18px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .buttons button {
+      background: yellowgreen;
+    }
+
+    .buttons button:hover {
+      background: blueviolet;
+    }
+
+    .ops {
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .ops button {
+      background: pink;
+      color: burlywood
+      flex: 1;
+      margin: 0 5px;
+    }
+
+    .ops button:hover {
+      background: thistle;
+    }
+
+    #result {
+      margin-top: 15px;
+      font-size: 18px;
+      font-weight: bold;
+      color: darkgray;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="calculator">
+    <h2>Simple Calculator</h2>
+
+    <!-- Input boxes -->
+    <input type="text" id="num1" readonly placeholder="First number">
+    <input type="text" id="num2" readonly placeholder="Second number">
+
+    <!-- Number buttons -->
+    <div class="buttons">
+      <button onclick="enterNumber(1)">1</button>
+      <button onclick="enterNumber(2)">2</button>
+      <button onclick="enterNumber(3)">3</button>
+      <button onclick="enterNumber(4)">4</button>
+      <button onclick="enterNumber(5)">5</button>
+      <button onclick="enterNumber(6)">6</button>
+      <button onclick="enterNumber(7)">7</button>
+      <button onclick="enterNumber(8)">8</button>
+      <button onclick="enterNumber(9)">9</button>
+      <button onclick="enterNumber(0)">0</button>
+    </div>
+
+    <!-- Operation buttons -->
+    <div class="ops">
+      <button onclick="calculate('add')">+</button>
+      <button onclick="calculate('sub')">-</button>
+      <button onclick="calculate('mul')">×</button>
+      <button onclick="calculate('div')">÷</button>
+    </div>
+
+    <p id="result"></p>
+  </div>
+
+  <script>
+    let currentBox = "num1";
+
+    function enterNumber(num) {
+      document.getElementById(currentBox).value += num;
+    }
+
+    document.getElementById("num1").addEventListener("focus", () => currentBox = "num1");
+    document.getElementById("num2").addEventListener("focus", () => currentBox = "num2");
+
+    function calculate(op) {
+      let n1 = Number(document.getElementById("num1").value);
+      let n2 = Number(document.getElementById("num2").value);
+      let result;
+
+      if (op === "add") result = n1 + n2;
+      if (op === "sub") result = n1 - n2;
+      if (op === "mul") result = n1 * n2;
+      if (op === "div") result = n2 === 0 ? "Cannot divide by 0" : n1 / n2;
+
+      document.getElementById("result").innerText = "Result = " + result;
+    }
+  </script>
+
+</body>
+</html>
